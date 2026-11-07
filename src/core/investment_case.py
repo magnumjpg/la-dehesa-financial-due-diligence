@@ -184,8 +184,8 @@ class InvestmentCase:
             engine=promoter_engine,
             keys=8,
             guests=21,
-            mature_occupancy=0.192,
-            mature_occupancy_label="19.2%",
+            mature_occupancy=0.2892,
+            mature_occupancy_label="28.92%",
             adr_label="EUR 85 (house EUR 380)",
             verdict="UNFUNDABLE",
             caveat=(

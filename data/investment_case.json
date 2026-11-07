@@ -6,8 +6,8 @@
       "product": "7 doubles + 1 house + 21-cover restaurant",
       "keys": 8,
       "guests": 21,
-      "mature_occupancy": 0.192,
-      "mature_occupancy_label": "19.2%",
+      "mature_occupancy": 0.2892,
+      "mature_occupancy_label": "28.92%",
       "adr": 122.73,
       "adr_label": "EUR 85 (house EUR 380)",
       "all_in_capex": 725000.0,
@@ -124,7 +124,7 @@
     },
     {
       "metric": "Mature occupancy",
-      "Promoter plan": 0.192,
+      "Promoter plan": 0.2892,
       "Audited case": 0.3136,
       "Cabin turnaround (T8)": 0.5543
     },
