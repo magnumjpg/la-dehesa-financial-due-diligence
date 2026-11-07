@@ -29,7 +29,7 @@
 | Métrica | Plan del Promotor (Deck) | Auditoría Institucional (Caso Gestión) | Impacto Crediticio / Variación |
 | :--- | :--- | :--- | :--- |
 | **CapEx Total del Proyecto** | 725.000 € | **1.050.100 €** | +325.100 € (+44,8% sobrecoste real) |
-| **Equity Requerido en Caja** | 217.500 € (30,0%) | **521.090 € (49,6%)** | +303.590 € (+139,6% de fondos propios) |
+| **Equity Requerido en Caja** | 217.500 € (30,0%) | **521.090 € (49,6% del CapEx)** | +303.590 € (+139,6% de fondos propios) |
 | **Línea de Deuda Senior** | 367.535 € (35,0% LTV) | **367.535 € (Solicitada)** | Capacidad máxima topada en **339.145 €** |
 | **DSCR Año 2 (Con amortización)** | No modelizado (>2,0x afirmado) | **1,15x** | **FALLA** (Rompe covenant bancario de 1,25x) |
 | **DSCR Mínimo en el periodo** | 2,10x (declarado) | **1,15x** | No recupera el 1,25x en los primeros 5 años |
@@ -63,13 +63,15 @@ El modelo evalúa tres realidades operativas: el plan original del promotor (rec
 - **Mercado INE**: Utiliza la ocupación media real de alojamientos rurales de Segovia (21,24% en 2025, INE EOTR Tabla 2070). Con precios de mercado (85 € ADR y ticket medio de restaurante de 20 €), el EBITDA del Año 1 es negativo (-18.566 €), requiriendo continuas inyecciones del socio para no quebrar.
 - **Caso Gestión**: Modela una captura intensiva en fines de semana (31,36% de ocupación estabilizada) y un consumo cautivo en restaurante (ticket de 25 €). Incluso bajo este escenario optimista, el flujo de caja resulta insuficiente para garantizar los márgenes de seguridad de la banca.
 
+La ocupación madura es la del año 3, ponderando las siete habitaciones y la casa. Las TIR de la tabla son antes del 3% de costes de venta; netas, el caso promotor queda en 6,29% / 10,78% y el de gestión en -9,90% / -24,45% (`data/investment_case.json`).
+
 ---
 
 ## 3. Estructura de capital y fuentes y usos
 
 El motor de underwriting despeja el capital propio necesario para que fuentes y usos cuadren exactamente al día de la firma:
 
-| Aplicaciones al Cierre | Importe | Orígenes de Fondos | Importe | % Estructura |
+| Aplicaciones al Cierre | Importe | Orígenes de Fondos | Importe | Peso sobre fuentes totales |
 | :--- | ---: | :--- | ---: | :---: |
 | **Terreno aportado en especie (25 ha)** | 250.000,00 € | **Deuda Senior Hipotecaria (35% LTV)** | 367.535,00 € | 28,1% |
 | **CapEx Obra y Equipamiento** | 800.100,00 € | **Línea Puente de IVA (AEAT)** | 168.021,00 € | 12,9% |
@@ -114,7 +116,7 @@ El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajust
 | **R2** | Reforma comercial (1,05 M€) | 1.050.100 € | 1.138.625 € | 71.321 € | **2,13x** | 813.903 € | -324.723 € | +2,53% | **Salva deuda, Falla valor** |
 | **R3** | Reforma + Value Engineering | 901.800 € | 986.297 € | 71.321 € | 2,44x | 813.903 € | -172.394 € | +5,37% | Retorno sub-WACC |
 | **R5** | Alcance optimizado (846k €) | 846.300 € | 929.289 € | 71.321 € | 2,57x | 813.903 € | -115.387 € | +6,61% | Retorno sub-WACC |
-| **R7** | **Pivote a Cabañas Premium** | **910.000 €** | **1.540.760 €** | **155.713 €** | **1,41x** | **1.589.907 €** | **+49.147 €** | **+9,21%** | **VIABLE (Fase 0 previa)** |
+| **R7** | **Pivote a Cabañas Premium** | **1.441.600 €** | **1.540.760 €** | **155.713 €** | **1,41x** | **1.589.907 €** | **+49.147 €** | **+9,21%** | **VIABLE (Fase 0 previa)** |
 
 ### Conclusiones de la reestructuración
 - **La Reforma Comercial (R2)**: Abrir el restaurante a clientes no alojados (6 comensales externos/día a 28 € de ticket), comercializar experiencias agropecuarias (12k €/año) y elevar el ADR un 5% incrementa el EBITDA a 71.321 €. Esto sitúa el DSCR en **2,13x**, resolviendo por completo la solvencia del crédito. Sin embargo, capitalizado a un 8,5% cap rate deduciendo un 3% de costes de venta, el inmueble vale 813.903 €, arrojando una **pérdida de valor neta de 324.723 €** frente a los 1,14 M€ invertidos.
@@ -127,7 +129,7 @@ El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajust
 
 ```
 proyecto-dehesa-del-castrillo/
-├── main.py                         # Pipeline determinista de 15 pasos
+├── main.py                         # Pipeline determinista de 18 pasos
 ├── README.md / README_ES.md        # Memorandos ejecutivos de underwriting (EN / ES)
 ├── MODEL_GOVERNANCE_ES.md          # Registro de hipótesis y gobernanza del modelo
 ├── data/

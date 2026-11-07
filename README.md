@@ -30,7 +30,7 @@
 | Metric | Promoter Plan (Deck) | Institutional Audit (Management Case) | Variance / Credit Impact |
 | :--- | :--- | :--- | :--- |
 | **All-in Project CapEx** | €725,000 | **€1,050,100** | +€325,100 (+44.8% cost overrun) |
-| **Required Cash Equity** | €217,500 (30.0%) | **€521,090 (49.6%)** | +€303,590 (+139.6% cash equity) |
+| **Required Cash Equity** | €217,500 (30.0%) | **€521,090 (49.6% of CapEx)** | +€303,590 (+139.6% cash equity) |
 | **Senior Debt Facility** | €367,535 (35.0% LTV) | **€367,535 (Requested)** | Debt capacity capped at **€339,145** |
 | **Year 2 DSCR (Amortizing)** | Not modeled (stated >2.0x) | **1.15x** | **FAIL** (Breaches 1.25x bank covenant) |
 | **Minimum DSCR across term** | 2.10x (stated) | **1.15x** | Never recovers above 1.20x in 5 years |
@@ -64,13 +64,15 @@ The model evaluates three distinct operational scenarios: the original promoter 
 - **INE Market Benchmark**: Uses the official Segovia provincial rural tourism occupancy (21.24% in 2025, INE EOTR Table 2070). At market demand and standard pricing (€85 room ADR, €20 restaurant ticket), Year 1 EBITDA is negative (-€18,566), resulting in complete default without sponsor capital injections.
 - **Management Case**: Models a premium weekend-weighted capture (31.36% mature occupancy) and on-site guest F&B spend (€25 ticket). Even under this operating upside, debt service leaves insufficient cushion to clear institutional underwriting criteria.
 
+Mature occupancy is the year-3 blended rate across the seven rooms and the house. The IRRs in this table are gross of the 3% selling cost; net of it, the promoter case is 6.29% / 10.78% and the management case -9.90% / -24.45% (`data/investment_case.json`).
+
 ---
 
 ## 3. Capital stack and sources and uses
 
 The underwriting engine solves for cash equity as a balancing plug to ensure sources equal uses at financial close:
 
-| Uses at Close | Amount | Sources at Close | Amount | Capital Stack (%) |
+| Uses at Close | Amount | Sources at Close | Amount | Share of total sources |
 | :--- | ---: | :--- | ---: | :---: |
 | **Land Contributed in Kind** | €250,000.00 | **Senior Debt Facility (35% LTV)** | €367,535.00 | 28.1% |
 | **Hard & Soft Construction CapEx** | €800,100.00 | **VAT Bridge Facility** | €168,021.00 | 12.9% |
@@ -93,7 +95,7 @@ The underwriting engine solves for cash equity as a balancing plug to ensure sou
 ```
                               CAPEX & DEBT GAP
   Promoter Plan:  €725k CapEx  |  Debt: €367.5k  |  Equity: €217.5k (30%)
-  Audited Base:   €1,050k CapEx |  Debt: €339.1k* |  Equity: €521.1k (49.6%)
+  Audited Base:   €1,050k CapEx |  Debt: €339.1k* |  Equity: €521.1k (49.6% of CapEx)
                                 (*DSCR binding cap vs €367.5k requested)
 
                              YEAR 2 DSCR CLIFF
@@ -126,7 +128,7 @@ The model implements a separate restructuring layer (`case="reform"`) testing op
 | **R2** | Commercial Reform (€1.05M) | €1,050,100 | €1,138,625 | €71,321 | **2.13x** | €813,903 | -€324,723 | +2.53% | **Covenant cleared, Value fails** |
 | **R3** | Reform + Value Engineering | €901,800 | €986,297 | €71,321 | 2.44x | €813,903 | -€172,394 | +5.37% | Sub-WACC return |
 | **R5** | Lean Scope (€846k) | €846,300 | €929,289 | €71,321 | 2.57x | €813,903 | -€115,387 | +6.61% | Sub-WACC return |
-| **R7** | **Product Pivot (6 Cabins)** | **€910,000** | **€1,540,760** | **€155,713** | **1.41x** | **€1,589,907** | **+€49,147** | **+9.21%** | **VIABLE (Phase 0 test first)** |
+| **R7** | **Product Pivot (6 Cabins)** | **€1,441,600** | **€1,540,760** | **€155,713** | **1.41x** | **€1,589,907** | **+€49,147** | **+9.21%** | **VIABLE (Phase 0 test first)** |
 
 ### Restructuring takeaways
 - **The Operational Fix (R2)**: Opening the restaurant to external diners (6 covers/day at €28 ticket), adding agro-experiences (€12k/year), and lifting lodging ADR by 5% increases mature EBITDA to €71,321. This lifts minimum DSCR to **2.13x**, completely resolving the credit constraint. However, capitalized at an 8.5% exit cap rate net of 3% selling costs, the asset is worth €813,903, leaving a **€324,723 net loss** against total capital invested.
@@ -157,7 +159,7 @@ Captures asymmetric lower-tail dependence where occupancy, ADR, and restaurant s
 
 ```
 proyecto-dehesa-del-castrillo/
-├── main.py                         # 15-step execution pipeline
+├── main.py                         # 18-step execution pipeline
 ├── README.md / README_ES.md        # Institutional deal memos (EN / ES)
 ├── MODEL_GOVERNANCE.md             # Assumptions log, audit exception tracking
 ├── data/
