@@ -1,16 +1,24 @@
 # La Dehesa del Castrillo S.L.
 
-*Hospitality feasibility, senior debt underwriting, and computed due diligence.*
+*Rural hospitality feasibility, senior debt underwriting, and financial due diligence.*
 
-[![CI](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml/badge.svg)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) [![tests](https://img.shields.io/badge/tests-121%20passed-brightgreen)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-promoter%20workbook%20%2B%20INE-informational)](MODEL_GOVERNANCE.md)
+[![CI](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml/badge.svg)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.11+-1E3A5F?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE) [![Data](https://img.shields.io/badge/data-promoter%20workbook%20%2B%20INE-4A5568?style=flat-square)](MODEL_GOVERNANCE.md)
 
 **English** · [Español](README_ES.md) · [Model governance](MODEL_GOVERNANCE.md) · [Excel model](data/La_Dehesa_del_Castrillo_Financial_Model.xlsx)
 
-> **Executive summary**: Independent credit assessment and financial due diligence of a 25-hectare rural hospitality asset in Segovia, Spain. Evaluates debt service coverage under full amortization, identifies structural covenant failure, and models turnaround restructuring scenarios.
+**The proposed rural hospitality acquisition passes LTV at 35%, but breaches the 1.25x DSCR covenant in Year 2 and requires €521k in cash equity rather than €218k.**
 
-**Artifacts and standards:** Python 3.11 engine · 121 automated tests (`pytest`) · 16-rule computed audit · 22-tab live Excel model · USALI-compliant structure.
+*Segovia, Spain · 25-hectare rural asset · 3-statement Python model · 22-tab live Excel workbook · 121 tests*
 
 ---
+
+## At a glance
+
+- **Question:** can a proposed 25-hectare rural hospitality project in Segovia service a €367.5k senior loan under full amortization, and what restructuring would make it viable?
+- **Data:** the promoter's original business-plan workbooks (`raw_data/`), calibrated against official INE Segovia rural tourism occupancy (EOTR Table 2070), 2026 Spanish minimum wage (RD 126/2026), and Segovia hospitality labor agreements.
+- **Method:** three-statement annual and 24-month cash model, 20-year French amortization schedule, VAT bridge and LEADER grant timing, 16 automated audit rules, and 50,000-draw Clayton copula tail-risk simulation.
+- **Headline:** realistic CapEx is **€1,050,100** (+44.8% vs. €725k pitch), required cash equity is **€521,090** (49.6% of CapEx), and Year 2 DSCR drops to **1.15x** against a 1.25x bank covenant (recommendation: **DECLINE AS STRUCTURED**).
+- **Caveat:** the only positive-NPV restructuring tested (R7, pivoting to 6 modular cabins) clears the 8.0% WACC at a 9.21% project IRR, but assumes €200 ADR and 50% occupancy that would need a low-cost Phase 0 demand test first.
 
 ## Contents
 
@@ -22,12 +30,12 @@
 - [6. Sensitivity and tail-risk stress testing](#6-sensitivity-and-tail-risk-stress-testing)
 - [7. Model architecture and deliverables](#7-model-architecture-and-deliverables)
 - [8. Quickstart and verification](#8-quickstart-and-verification)
-- [9. Author and attribution](#9-author-and-attribution)
 - [License](#license)
+- [Author](#author)
 
 ## 1. Executive summary and underwriting verdict
 
-| Metric | Promoter Plan (Deck) | Institutional Audit (Management Case) | Variance / Credit Impact |
+| Metric | Promoter Plan (Deck) | Audited Model (Management Case) | Variance / Credit Impact |
 | :--- | :--- | :--- | :--- |
 | **All-in Project CapEx** | €725,000 | **€1,050,100** | +€325,100 (+44.8% cost overrun) |
 | **Required Cash Equity** | €217,500 (30.0%) | **€521,090 (49.6% of CapEx)** | +€303,590 (+139.6% cash equity) |
@@ -62,9 +70,13 @@ The model evaluates three distinct operational scenarios: the original promoter 
 ### Key scenario takeaways
 - **Promoter Case**: Appears viable on exit return only because it ignores construction interest, VAT timing, and working capital, resulting in negative cash positions in Years 1 and 2.
 - **INE Market Benchmark**: Uses the official Segovia provincial rural tourism occupancy (21.24% in 2025, INE EOTR Table 2070). At market demand and standard pricing (€85 room ADR, €20 restaurant ticket), Year 1 EBITDA is negative (-€18,566), resulting in complete default without sponsor capital injections.
-- **Management Case**: Models a premium weekend-weighted capture (31.36% mature occupancy) and on-site guest F&B spend (€25 ticket). Even under this operating upside, debt service leaves insufficient cushion to clear institutional underwriting criteria.
+- **Management Case**: Models a premium weekend-weighted capture (31.36% mature occupancy) and on-site guest F&B spend (€25 ticket). Even under this operating upside, debt service leaves insufficient cushion to clear standard bank underwriting criteria.
 
 Mature occupancy is the year-3 blended rate across the seven rooms and the house. The IRRs in this table are gross of the 3% selling cost; net of it, the promoter case is 6.29% / 10.78% and the management case -9.90% / -24.45% (`data/investment_case.json`).
+
+![Three-case comparison](assets/figure_10_three_case_comparison.png)
+
+*Figure 1. Promoter pitch vs. audited management case vs. cabin turnaround across capital, cash equity, minimum DSCR, and equity IRR. Source: `assets/figure_10_three_case_comparison.png`.*
 
 ---
 
@@ -88,20 +100,13 @@ The underwriting engine solves for cash equity as a balancing plug to ensure sou
 - **LEADER Rural Grant**: The €163,000 grant from regional development funds is modeled as disbursed in Month 14 post-completion. Because grant disbursement is contingent on certified completion, it cannot serve as closing liquidity.
 - **DSRA Sizing**: Contractual 6-month reserve requires €13,824. However, stochastic tail-risk testing (Clayton copula at 99% CVaR) indicates that an adverse demand shock would require **€62,786 in liquidity reserves** to prevent debt service interruption.
 
+![Cash sources and uses waterfall](assets/figure_4_cash_flow_waterfall.png)
+
+*Figure 2. Cash sources and uses at financial close (management case). The structure balances only with a €521k cash-equity plug. Source: `assets/figure_4_cash_flow_waterfall.png`.*
+
 ---
 
 ## 4. Key underwriting findings
-
-```
-                              CAPEX & DEBT GAP
-  Promoter Plan:  €725k CapEx  |  Debt: €367.5k  |  Equity: €217.5k (30%)
-  Audited Base:   €1,050k CapEx |  Debt: €339.1k* |  Equity: €521.1k (49.6% of CapEx)
-                                (*DSCR binding cap vs €367.5k requested)
-
-                             YEAR 2 DSCR CLIFF
-  Year 1 (Interest-only):  [=========================] 1.34x (PASS)
-  Year 2 (Amortizing):     [===================] 1.15x (FAIL - Covenant: 1.25x)
-```
 
 ### Finding 1: debt sizing is constrained by cash flow, not asset value
 The promoter sized senior debt to a standard 35.0% LTV against the completed property value. However, the cash-flow available for debt service (CFADS) in Year 2 (€31,890) can only support an annual service of €25,512 at the 1.25x covenant. The maximum bankable loan is **€339,145** (32.3% LTV). Proceeding with €367,535 creates an immediate technical covenant default.
@@ -153,15 +158,20 @@ Captures asymmetric lower-tail dependence where occupancy, ADR, and restaurant s
 - **Probability of Default (DSCR < 1.00x)**: 41.07%
 - **CVaR 99% Tail Deficit**: €62,786 (identifies true liquidity reserve requirement).
 
+![DSCR sensitivity heatmap](assets/figure_2_dscr_sensitivity_heatmap.png)
+
+*Figure 3. Year-2 DSCR sensitivity across interest-rate and occupancy combinations against the 1.25x covenant threshold. Source: `assets/figure_2_dscr_sensitivity_heatmap.png`.*
+
 ---
 
 ## 7. Model architecture and deliverables
 
-```
-proyecto-dehesa-del-castrillo/
+```text
+la-dehesa-financial-due-diligence/
 ├── main.py                         # 18-step execution pipeline
-├── README.md / README_ES.md        # Institutional deal memos (EN / ES)
+├── README.md / README_ES.md        # Underwriting memos (EN / ES)
 ├── MODEL_GOVERNANCE.md             # Assumptions log, audit exception tracking
+├── assets/                         # 12 publication-ready figures
 ├── data/
 │   ├── La_Dehesa_del_Castrillo_Financial_Model.xlsx   # 22 tabs, 4,163 formulas
 │   ├── model_audit_summary.json    # Machine-readable computed audit output
@@ -174,7 +184,7 @@ proyecto-dehesa-del-castrillo/
 └── tests/                          # 17 test modules, 121 automated unit tests
 ```
 
-### Computed audit engine (16 institutional rules)
+### Computed audit engine (16 automated checks)
 The model includes an automated audit verification layer (`model_audit.py`):
 - **Balance Sheet Integrity**: Verified assets equal liabilities + equity across all 5 years (variance €0.00).
 - **Tax Compliance**: Verifies 10.0% hospitality VAT and 21.0% deductible CapEx VAT.
@@ -202,14 +212,10 @@ python main.py
 pytest -q
 ```
 
----
-
-## 9. Author and attribution
-
-- **Author**: Jaime Pérez Gómez ([LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [GitHub](https://github.com/magnumjpg))
-- **Background**: Business Administration (ADE), Universidad de Alcalá (Madrid). Focus on financial modeling, credit risk underwriting, and automated financial systems.
-- **Repository**: [github.com/magnumjpg/la-dehesa-financial-due-diligence](https://github.com/magnumjpg/la-dehesa-financial-due-diligence)
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Author
+
+Jaime Pérez · [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)

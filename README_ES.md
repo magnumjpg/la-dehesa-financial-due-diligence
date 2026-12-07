@@ -1,16 +1,24 @@
 # La Dehesa del Castrillo S.L.
 
-*Viabilidad hotelera, underwriting de deuda senior y auditoría financiera computada.*
+*Viabilidad hotelera rural, análisis de deuda senior y due diligence financiera.*
 
-[![CI](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml/badge.svg)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) [![tests](https://img.shields.io/badge/tests-121%20passed-brightgreen)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) [![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Data](https://img.shields.io/badge/data-promoter%20workbook%20%2B%20INE-informational)](MODEL_GOVERNANCE_ES.md)
+[![CI](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml/badge.svg)](https://github.com/magnumjpg/la-dehesa-financial-due-diligence/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.11+-1E3A5F?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE) [![Data](https://img.shields.io/badge/data-plan%20promotor%20%2B%20INE-4A5568?style=flat-square)](MODEL_GOVERNANCE_ES.md)
 
 **Español** · [English](README.md) · [Gobernanza del modelo](MODEL_GOVERNANCE_ES.md) · [Modelo en Excel](data/La_Dehesa_del_Castrillo_Financial_Model.xlsx)
 
-> **Resumen ejecutivo**: Due diligence financiera y evaluación independiente de riesgo crediticio para un activo hotelero rural de 25 hectáreas en Segovia, España. Evalúa la capacidad de servicio de la deuda bajo amortización completa, identifica la rotura del covenant financiero y modeliza escenarios de reestructuración operativa.
+**La adquisición hotelera rural cumple el LTV del 35%, pero rompe el covenant de DSCR de 1,25x en el Año 2 y exige 521k € de equity en caja en lugar de 218k €.**
 
-**Entregables y estándares:** Motor financiero en Python 3.11 · suite de 121 tests unitarios (`pytest`) · auditoría computada de 16 reglas · modelo dinámico en Excel de 22 pestañas · estructura compatible con USALI.
+*Segovia, España · Finca rural de 25 hectáreas · Modelo en Python de 3 estados · Excel dinámico de 22 pestañas · 121 tests*
 
 ---
+
+## En resumen
+
+- **Pregunta:** ¿puede un proyecto de alojamiento rural de 25 hectáreas en Segovia atender un préstamo senior de 367,5k € con amortización completa, y qué reestructuración lo haría viable?
+- **Datos:** libros originales del plan de negocio del promotor (`raw_data/`), contrastados con la ocupación oficial de turismo rural en Segovia (INE EOTR Tabla 2070), el SMI 2026 (RD 126/2026) y el Convenio de Hostelería de Segovia.
+- **Método:** modelo anual de tres estados y caja mensual a 24 meses, cuadro de amortización francés a 20 años, puente de IVA y calendario LEADER, 16 comprobaciones automáticas y simulación de riesgo de cola con cópula Clayton (50.000 escenarios).
+- **Resultado:** el CapEx realista asciende a **1.050.100 €** (+44,8% frente a los 725k € del deck), el equity en caja sube a **521.090 €** (49,6% del CapEx) y el DSCR del Año 2 cae a **1,15x** frente al mínimo bancario de 1,25x (recomendación: **RECHAZAR EN ESTRUCTURA ACTUAL**).
+- **Matiz:** la única reestructuración con VAN positivo evaluada (R7, pivote a 6 cabañas modulares) supera el WACC del 8,0% con una TIR del 9,21%, pero exige 200 € de ADR y 50% de ocupación, lo que requeriría validar demanda antes en una Fase 0 de bajo coste.
 
 ## Contenido
 
@@ -21,12 +29,12 @@
 - [5. Análisis de reestructuración y opciones de turnaround](#5-análisis-de-reestructuración-y-opciones-de-turnaround)
 - [6. Arquitectura del repositorio y entregables](#6-arquitectura-del-repositorio-y-entregables)
 - [7. Ejecución y verificación rápida](#7-ejecución-y-verificación-rápida)
-- [8. Autoría y perfil](#8-autoría-y-perfil)
 - [Licencia](#licencia)
+- [Autor](#autor)
 
 ## 1. Resumen ejecutivo y veredicto de crédito
 
-| Métrica | Plan del Promotor (Deck) | Auditoría Institucional (Caso Gestión) | Impacto Crediticio / Variación |
+| Métrica | Plan del Promotor (Deck) | Modelo Auditado (Caso Gestión) | Impacto Crediticio / Variación |
 | :--- | :--- | :--- | :--- |
 | **CapEx Total del Proyecto** | 725.000 € | **1.050.100 €** | +325.100 € (+44,8% sobrecoste real) |
 | **Equity Requerido en Caja** | 217.500 € (30,0%) | **521.090 € (49,6% del CapEx)** | +303.590 € (+139,6% de fondos propios) |
@@ -65,6 +73,10 @@ El modelo evalúa tres realidades operativas: el plan original del promotor (rec
 
 La ocupación madura es la del año 3, ponderando las siete habitaciones y la casa. Las TIR de la tabla son antes del 3% de costes de venta; netas, el caso promotor queda en 6,29% / 10,78% y el de gestión en -9,90% / -24,45% (`data/investment_case.json`).
 
+![Comparativa de tres escenarios](assets/figure_10_three_case_comparison.png)
+
+*Figura 1. Comparativa entre el plan del promotor, el caso auditado y el pivote a cabañas en capital, equity en caja, DSCR mínimo y TIR del equity. Fuente: `assets/figure_10_three_case_comparison.png`.*
+
 ---
 
 ## 3. Estructura de capital y fuentes y usos
@@ -87,6 +99,10 @@ El motor de underwriting despeja el capital propio necesario para que fuentes y 
 - **Subvención LEADER**: Los 163.000 € de fondos europeos de desarrollo rural se cobran en el Mes 14, tras la justificación completa de la inversión. Al ser un cobro posterior a la apertura, no puede computarse como liquidez al cierre.
 - **Dimensionamiento del DSRA**: La reserva contractual habitual de 6 meses exige 13.824 €. No obstante, la modelización estocástica de cola (Cópula Clayton al 99% CVaR) demuestra que ante una caída severa de demanda se requerirían **62.786 € en reserva líquida** para no suspender pagos de deuda.
 
+![Puente de orígenes y aplicaciones de caja](assets/figure_4_cash_flow_waterfall.png)
+
+*Figura 2. Fuentes y usos de efectivo al cierre financiero (caso gestión). La operación solo cuadra con una aportación de 521k € en caja. Fuente: `assets/figure_4_cash_flow_waterfall.png`.*
+
 ---
 
 ## 4. Conclusiones principales del underwriting
@@ -108,7 +124,7 @@ El promotor planteaba acometer una segunda fase (359.970 € de CapEx para dos s
 
 ## 5. Análisis de reestructuración y opciones de turnaround
 
-El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajustes comerciales, optimizaciones de coste y rediseños de producto para estudiar cómo alcanzar la viabilidad institucional.
+El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajustes comerciales, optimizaciones de coste y rediseños de producto para estudiar cómo alcanzar la viabilidad bancaria.
 
 | Escenario | Estrategia de Turnaround | CapEx Total | Inversión Total | EBITDA Maduración | DSCR Mínimo | Valor Neto Activo (Cap 8,5%) | Brecha Neta vs Inversión | TIR Proyecto | Veredicto |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -121,17 +137,22 @@ El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajust
 ### Conclusiones de la reestructuración
 - **La Reforma Comercial (R2)**: Abrir el restaurante a clientes no alojados (6 comensales externos/día a 28 € de ticket), comercializar experiencias agropecuarias (12k €/año) y elevar el ADR un 5% incrementa el EBITDA a 71.321 €. Esto sitúa el DSCR en **2,13x**, resolviendo por completo la solvencia del crédito. Sin embargo, capitalizado a un 8,5% cap rate deduciendo un 3% de costes de venta, el inmueble vale 813.903 €, arrojando una **pérdida de valor neta de 324.723 €** frente a los 1,14 M€ invertidos.
 - **El Pivote de Producto (R7)**: Reorientar el desarrollo hacia 6 cabañas bioclimáticas modulares (110k €/cabaña, 200 € ADR, 50% ocupación) proporciona la densidad de ingresos necesaria para alcanzar 155.713 € de EBITDA, superando el WACC del 8,0% con una **TIR de proyecto del 9,21% y un DSCR de 1,41x**.
-- **Recomendación Estratégica**: No comprometer 1 M€ en obra civil tradicional sin ejecutar previamente un **test de demanda en Fase 0** (campaña de preventa y pop-up gastronómico con presupuesto de 50k–80k €) para contrastar el apetito real del mercado.
+- **Recomendación Estratégica**: No comprometer 1 M€ en obra civil tradicional sin ejecutar previamente un **test de demanda en Fase 0** (campaña de preventa y pop-up gastronómico con presupuesto de 50k-80k €) para contrastar el apetito real del mercado.
+
+![Mapa de sensibilidad del DSCR](assets/figure_2_dscr_sensitivity_heatmap.png)
+
+*Figura 3. Sensibilidad del DSCR del Año 2 ante combinaciones de tipos de interés y ocupación frente al umbral bancario de 1,25x. Fuente: `assets/figure_2_dscr_sensitivity_heatmap.png`.*
 
 ---
 
 ## 6. Arquitectura del repositorio y entregables
 
-```
-proyecto-dehesa-del-castrillo/
+```text
+la-dehesa-financial-due-diligence/
 ├── main.py                         # Pipeline determinista de 18 pasos
-├── README.md / README_ES.md        # Memorandos ejecutivos de underwriting (EN / ES)
+├── README.md / README_ES.md        # Memorandos de análisis financiero (EN / ES)
 ├── MODEL_GOVERNANCE_ES.md          # Registro de hipótesis y gobernanza del modelo
+├── assets/                         # 12 gráficos generados desde el modelo
 ├── data/
 │   ├── La_Dehesa_del_Castrillo_Financial_Model.xlsx   # Modelo de 22 pestañas y 4.163 fórmulas
 │   ├── model_audit_summary.json    # Auditoría computada exportada en JSON
@@ -144,7 +165,7 @@ proyecto-dehesa-del-castrillo/
 └── tests/                          # 17 módulos de test, 121 tests unitarios automáticos
 ```
 
-### Motor de auditoría computada (16 reglas institucionales)
+### Motor de auditoría computada (16 comprobaciones automáticas)
 El código ejecuta una verificación automática en cada corrida (`model_audit.py`):
 - **Integridad Contable**: Comprueba que el Activo sea exactamente igual al Pasivo + Patrimonio Neto en todos los años (diferencia de 0,00 €).
 - **Cumplimiento Tributario**: Verifica el 10,0% de IVA en hostelería y el 21,0% deducible en CapEx.
@@ -172,14 +193,10 @@ python main.py
 pytest -q
 ```
 
----
-
-## 8. Autoría y perfil
-
-- **Autor**: Jaime Pérez Gómez ([LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [GitHub](https://github.com/magnumjpg))
-- **Perfil**: Graduado en Administración y Dirección de Empresas (ADE), Universidad de Alcalá (Madrid). Especializado en modelización financiera, análisis de riesgo de crédito y automatización de procesos con IA y código.
-- **Repositorio**: [github.com/magnumjpg/la-dehesa-financial-due-diligence](https://github.com/magnumjpg/la-dehesa-financial-due-diligence)
-
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).
+
+## Autor
+
+Jaime Pérez · [GitHub](https://github.com/magnumjpg) · [LinkedIn](https://www.linkedin.com/in/jaime-p%C3%A9rez-656919237/) · [jaimeperezgms@gmail.com](mailto:jaimeperezgms@gmail.com)

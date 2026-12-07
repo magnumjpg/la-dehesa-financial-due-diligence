@@ -52,15 +52,15 @@ from src.scenarios.scenario_analysis import ScenarioEngine
 from src.simulation.monte_carlo import MonteCarloSimulator
 
 
-# SINGLE UNIFIED INSTITUTIONAL PALETTE
+# UNIFIED EDITORIAL PORTFOLIO PALETTE
 PALETTE = {
-    "navy_primary": "#1E3A8A",      # Deep Navy (main brand, mature target, net solvency)
-    "navy_light": "#2563EB",        # Royal Blue fill / highlights
-    "teal_positive": "#0D9488",     # Muted Pine Teal (inflows, positive margins, median)
-    "rose_negative": "#BE123C",     # Muted Rose Crimson (outflows, OPEX, covenant breach)
-    "amber_warning": "#D97706",     # Warm Amber (covenant floor, VaR 95% threshold)
+    "navy_primary": "#1E3A5F",      # Deep Navy (main brand, mature target, net solvency)
+    "navy_light": "#3B6E9C",        # Muted Steel Blue fill / highlights
+    "teal_positive": "#2A7B6F",     # Muted Pine Teal (inflows, positive margins, median)
+    "rose_negative": "#C8553D",     # Editorial Terracotta (outflows, OPEX, covenant breach)
+    "amber_warning": "#C98A2E",     # Muted Ochre (covenant floor, VaR 95% threshold)
     "slate_benchmark": "#94A3B8",   # Neutral Slate (INE regional benchmark, secondary bars)
-    "slate_dark": "#334155",        # Slate 700 (typography, insolvency baseline)
+    "slate_dark": "#1E293B",        # Slate 800 (typography, insolvency baseline)
     "slate_grid": "#E2E8F0",        # Slate 200 (subtle gridlines)
     "slate_border": "#CBD5E1",      # Slate 300 (structural borders)
     "background_card": "#FFFFFF",   # Clean white plot canvas
@@ -88,9 +88,11 @@ def set_institutional_style():
             "font.family": "DejaVu Sans",
             "axes.edgecolor": PALETTE["slate_border"],
             "axes.linewidth": 0.8,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
             "grid.color": PALETTE["slate_grid"],
-            "grid.linestyle": "--",
-            "grid.alpha": 0.75,
+            "grid.linestyle": "-",
+            "grid.alpha": 0.6,
             "figure.facecolor": "#FFFFFF",
             "axes.facecolor": "#FFFFFF",
         }
@@ -313,8 +315,15 @@ def generate_cash_flow_waterfall(save_path: Optional[Path] = None) -> Path:
 
     for i, (bar, d) in enumerate(zip(bars, deltas)):
         sign = "+" if d > 0 else ""
-        x_text = cumulative[i] + (12 if d >= 0 else -12)
-        ha = "left" if d >= 0 else "right"
+        if d >= 0:
+            x_text = cumulative[i] + 14
+            ha = "left"
+        elif cumulative[i] < 110:
+            x_text = starts[i] + 14
+            ha = "left"
+        else:
+            x_text = cumulative[i] - 14
+            ha = "right"
         ax.text(
             x_text, bar.get_y() + bar.get_height() / 2,
             f"{sign}{d:,.1f}k",
@@ -323,13 +332,13 @@ def generate_cash_flow_waterfall(save_path: Optional[Path] = None) -> Path:
         )
 
     ax.text(
-        0, len(labels) - 1,
+        14, len(labels) - 1,
         "EUR 0.00 gap\n(sources = uses)",
         va="center", ha="left", fontsize=8.5, fontweight="bold",
         color=PALETTE["navy_primary"],
     )
 
-    ax.set_xlim(-120, 1180)
+    ax.set_xlim(-40, 1180)
     plt.tight_layout()
     fig.savefig(save_path)
     plt.close(fig)
