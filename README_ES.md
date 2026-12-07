@@ -18,7 +18,7 @@
 - **Datos:** libros originales del plan de negocio del promotor (`raw_data/`), contrastados con la ocupación oficial de turismo rural en Segovia (INE EOTR Tabla 2070), el SMI 2026 (RD 126/2026) y el Convenio de Hostelería de Segovia.
 - **Método:** modelo anual de tres estados y caja mensual a 24 meses, cuadro de amortización francés a 20 años, puente de IVA y calendario LEADER, 16 comprobaciones automáticas y simulación de riesgo de cola con cópula Clayton (50.000 escenarios).
 - **Resultado:** el CapEx realista asciende a **1.050.100 €** (+44,8% frente a los 725k € del deck), el equity en caja sube a **521.090 €** (49,6% del CapEx) y el DSCR del Año 2 cae a **1,15x** frente al mínimo bancario de 1,25x (recomendación: **RECHAZAR EN ESTRUCTURA ACTUAL**).
-- **Matiz:** la única reestructuración con VAN positivo evaluada (R7, pivote a 6 cabañas modulares) supera el WACC del 8,0% con una TIR del 9,21%, pero exige 200 € de ADR y 50% de ocupación, lo que requeriría validar demanda antes en una Fase 0 de bajo coste.
+- **Matiz:** las dos reestructuraciones con VAN positivo evaluadas (**R7** con 1,44 M€ de CapEx / TIR proyecto 9,21%, y **T8** con cabañas modulares ligeras de 872k € / TIR proyecto 12,60%, TIR equity 19,0%) asumen un ADR de 200-210 € y 50%-58% de ocupación que deben validarse antes con un test de demanda en Fase 0.
 
 ## Contenido
 
@@ -27,8 +27,9 @@
 - [3. Estructura de capital y fuentes y usos](#3-estructura-de-capital-y-fuentes-y-usos)
 - [4. Conclusiones principales del underwriting](#4-conclusiones-principales-del-underwriting)
 - [5. Análisis de reestructuración y opciones de turnaround](#5-análisis-de-reestructuración-y-opciones-de-turnaround)
-- [6. Arquitectura del repositorio y entregables](#6-arquitectura-del-repositorio-y-entregables)
-- [7. Ejecución y verificación rápida](#7-ejecución-y-verificación-rápida)
+- [6. Supuestos y limitaciones](#6-supuestos-y-limitaciones)
+- [7. Arquitectura del repositorio y entregables](#7-arquitectura-del-repositorio-y-entregables)
+- [8. Ejecución y verificación rápida](#8-ejecución-y-verificación-rápida)
 - [Licencia](#licencia)
 - [Autor](#autor)
 
@@ -75,7 +76,7 @@ La ocupación madura es la del año 3, ponderando las siete habitaciones y la ca
 
 ![Comparativa de tres escenarios](assets/figure_10_three_case_comparison.png)
 
-*Figura 1. Comparativa entre el plan del promotor, el caso auditado y el pivote a cabañas en capital, equity en caja, DSCR mínimo y TIR del equity. Fuente: `assets/figure_10_three_case_comparison.png`.*
+*Figura 1. Comparativa entre el plan del promotor, el caso auditado y el pivote modular ligero a cabañas (T8, ver Sección 5) en capital, equity en caja, DSCR mínimo y TIR del equity. Fuente: `assets/figure_10_three_case_comparison.png`.*
 
 ---
 
@@ -132,12 +133,13 @@ El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajust
 | **R2** | Reforma comercial (1,05 M€) | 1.050.100 € | 1.138.625 € | 71.321 € | **2,13x** | 813.903 € | -324.723 € | +2,53% | **Salva deuda, Falla valor** |
 | **R3** | Reforma + Value Engineering | 901.800 € | 986.297 € | 71.321 € | 2,44x | 813.903 € | -172.394 € | +5,37% | Retorno sub-WACC |
 | **R5** | Alcance optimizado (846k €) | 846.300 € | 929.289 € | 71.321 € | 2,57x | 813.903 € | -115.387 € | +6,61% | Retorno sub-WACC |
-| **R7** | **Pivote a Cabañas Premium** | **1.441.600 €** | **1.540.760 €** | **155.713 €** | **1,41x** | **1.589.907 €** | **+49.147 €** | **+9,21%** | **VIABLE (Fase 0 previa)** |
+| **R7** | Pivote a Cabañas (Obra + 6 Cabañas) | 1.441.600 € | 1.540.760 € | 155.713 € | 1,41x | 1.589.907 € | +49.147 € | +9,21% | Viable (Fase 0 previa) |
+| **T8** | **Turnaround Modular (6 Cabañas + Caserón ligero)** | **872.000 €** | **952.505 €** | **110.191 €** | **2,31x** | **1.257.469 €** | **+304.964 €** | **+12,60%** | **VIABLE (TIR Equity 19,0%)** |
 
 ### Conclusiones de la reestructuración
 - **La Reforma Comercial (R2)**: Abrir el restaurante a clientes no alojados (6 comensales externos/día a 28 € de ticket), comercializar experiencias agropecuarias (12k €/año) y elevar el ADR un 5% incrementa el EBITDA a 71.321 €. Esto sitúa el DSCR en **2,13x**, resolviendo por completo la solvencia del crédito. Sin embargo, capitalizado a un 8,5% cap rate deduciendo un 3% de costes de venta, el inmueble vale 813.903 €, arrojando una **pérdida de valor neta de 324.723 €** frente a los 1,14 M€ invertidos.
-- **El Pivote de Producto (R7)**: Reorientar el desarrollo hacia 6 cabañas bioclimáticas modulares (110k €/cabaña, 200 € ADR, 50% ocupación) proporciona la densidad de ingresos necesaria para alcanzar 155.713 € de EBITDA, superando el WACC del 8,0% con una **TIR de proyecto del 9,21% y un DSCR de 1,41x**.
-- **Recomendación Estratégica**: No comprometer 1 M€ en obra civil tradicional sin ejecutar previamente un **test de demanda en Fase 0** (campaña de preventa y pop-up gastronómico con presupuesto de 50k-80k €) para contrastar el apetito real del mercado.
+- **Obra completa + Cabañas (R7) vs. Turnaround Modular Ligero (T8)**: Mantener la obra pesada añadiendo 6 cabañas premium (R7, 110k €/cabaña, 1,44 M€ de CapEx) supera el WACC del 8,0% con **9,21% de TIR de proyecto y 1,41x de DSCR**. Sustituir la obra civil pesada por 6 cabañas modulares ligeras (60k €/unidad, 210 € ADR) y una puesta a punto básica del caserón (**T8**, representado en la Figura 1, `data/turnaround_analysis.json`) reduce el CapEx total a **872k €** y el equity en caja a **253k €**, elevando el DSCR mínimo a **2,31x**, la TIR del proyecto al **12,60%** y la TIR del equity al **19,0%**.
+- **Recomendación Estratégica**: No comprometer capital en obra física sin ejecutar previamente un **test de demanda en Fase 0** (campaña de preventa y pop-up gastronómico con presupuesto de 50k-80k €) para contrastar el apetito real del mercado.
 
 ![Mapa de sensibilidad del DSCR](assets/figure_2_dscr_sensitivity_heatmap.png)
 
@@ -145,7 +147,16 @@ El repositorio incluye un módulo de reforma (`case="reform"`) que evalúa ajust
 
 ---
 
-## 6. Arquitectura del repositorio y entregables
+## 6. Supuestos y limitaciones
+
+- **Media provincial frente a micro-ubicación del activo:** la ocupación de turismo rural del INE (21,24%) es una media provincial de Segovia; la prima de captura en fin de semana (31,36% en el caso gestión y 50%-58% en los escenarios de cabañas) es una hipótesis operativa explícita, no histórico real de reservas.
+- **Demanda del turnaround sin validar:** T8 y R7 muestran qué unit economics hacen falta para cumplir covenants y superar el WACC, no una garantía de que el mercado absorba 200-210 € de ADR al 50%+ de ocupación sin pasar antes por una Fase 0.
+- **Cap rate de salida y calendario fiscal fijos:** el valor terminal asume un cap rate del 8,5% neto de un 3% de costes de venta, la normativa fiscal vigente y la devolución del IVA en el Mes 18; retrasos en licencias, obra o cobro de la subvención LEADER aumentarían las necesidades pico de liquidez.
+- **Sin term sheet vinculante ni presupuestos cerrados de constructora:** el CapEx y las condiciones de deuda (4,0%-4,25% fijo a 20 años, DSCR 1,25x) son supuestos calibrados de mercado, no ofertas firmes de banco ni contratista.
+
+---
+
+## 7. Arquitectura del repositorio y entregables
 
 ```text
 la-dehesa-financial-due-diligence/
@@ -174,7 +185,7 @@ El código ejecuta una verificación automática en cada corrida (`model_audit.p
 
 ---
 
-## 7. Ejecución y verificación rápida
+## 8. Ejecución y verificación rápida
 
 Requiere **Python 3.11+**:
 

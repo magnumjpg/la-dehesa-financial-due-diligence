@@ -18,7 +18,7 @@
 - **Data:** the promoter's original business-plan workbooks (`raw_data/`), calibrated against official INE Segovia rural tourism occupancy (EOTR Table 2070), 2026 Spanish minimum wage (RD 126/2026), and Segovia hospitality labor agreements.
 - **Method:** three-statement annual and 24-month cash model, 20-year French amortization schedule, VAT bridge and LEADER grant timing, 16 automated audit rules, and 50,000-draw Clayton copula tail-risk simulation.
 - **Headline:** realistic CapEx is **€1,050,100** (+44.8% vs. €725k pitch), required cash equity is **€521,090** (49.6% of CapEx), and Year 2 DSCR drops to **1.15x** against a 1.25x bank covenant (recommendation: **DECLINE AS STRUCTURED**).
-- **Caveat:** the only positive-NPV restructuring tested (R7, pivoting to 6 modular cabins) clears the 8.0% WACC at a 9.21% project IRR, but assumes €200 ADR and 50% occupancy that would need a low-cost Phase 0 demand test first.
+- **Caveat:** the two positive-NPV cabin restructurings tested (**R7** at €1.44M CapEx / 9.21% project IRR, and **T8** lean modular cabins at €872k CapEx / 12.60% project IRR, 19.0% equity IRR) assume €200-€210 ADR and 50%-58% occupancy that must be validated with a low-cost Phase 0 demand test first.
 
 ## Contents
 
@@ -28,8 +28,9 @@
 - [4. Key underwriting findings](#4-key-underwriting-findings)
 - [5. Turnaround analysis and restructuring options](#5-turnaround-analysis-and-restructuring-options)
 - [6. Sensitivity and tail-risk stress testing](#6-sensitivity-and-tail-risk-stress-testing)
-- [7. Model architecture and deliverables](#7-model-architecture-and-deliverables)
-- [8. Quickstart and verification](#8-quickstart-and-verification)
+- [7. Assumptions and limitations](#7-assumptions-and-limitations)
+- [8. Model architecture and deliverables](#8-model-architecture-and-deliverables)
+- [9. Quickstart and verification](#9-quickstart-and-verification)
 - [License](#license)
 - [Author](#author)
 
@@ -76,7 +77,7 @@ Mature occupancy is the year-3 blended rate across the seven rooms and the house
 
 ![Three-case comparison](assets/figure_10_three_case_comparison.png)
 
-*Figure 1. Promoter pitch vs. audited management case vs. cabin turnaround across capital, cash equity, minimum DSCR, and equity IRR. Source: `assets/figure_10_three_case_comparison.png`.*
+*Figure 1. Promoter pitch vs. audited management case vs. lean modular cabin turnaround (T8, see Section 5) across capital, cash equity, minimum DSCR, and equity IRR. Source: `assets/figure_10_three_case_comparison.png`.*
 
 ---
 
@@ -133,12 +134,13 @@ The model implements a separate restructuring layer (`case="reform"`) testing op
 | **R2** | Commercial Reform (€1.05M) | €1,050,100 | €1,138,625 | €71,321 | **2.13x** | €813,903 | -€324,723 | +2.53% | **Covenant cleared, Value fails** |
 | **R3** | Reform + Value Engineering | €901,800 | €986,297 | €71,321 | 2.44x | €813,903 | -€172,394 | +5.37% | Sub-WACC return |
 | **R5** | Lean Scope (€846k) | €846,300 | €929,289 | €71,321 | 2.57x | €813,903 | -€115,387 | +6.61% | Sub-WACC return |
-| **R7** | **Product Pivot (6 Cabins)** | **€1,441,600** | **€1,540,760** | **€155,713** | **1.41x** | **€1,589,907** | **+€49,147** | **+9.21%** | **VIABLE (Phase 0 test first)** |
+| **R7** | Product Pivot (Full Rehab + 6 Cabins) | €1,441,600 | €1,540,760 | €155,713 | 1.41x | €1,589,907 | +€49,147 | +9.21% | Viable (Phase 0 test first) |
+| **T8** | **Lean Turnaround (6 Cabins + Light Lodge)** | **€872,000** | **€952,505** | **€110,191** | **2.31x** | **€1,257,469** | **+€304,964** | **+12.60%** | **VIABLE (19.0% Equity IRR)** |
 
 ### Restructuring takeaways
 - **The Operational Fix (R2)**: Opening the restaurant to external diners (6 covers/day at €28 ticket), adding agro-experiences (€12k/year), and lifting lodging ADR by 5% increases mature EBITDA to €71,321. This lifts minimum DSCR to **2.13x**, completely resolving the credit constraint. However, capitalized at an 8.5% exit cap rate net of 3% selling costs, the asset is worth €813,903, leaving a **€324,723 net loss** against total capital invested.
-- **The Product Pivot (R7)**: Repositioning the project toward 6 premium modular cabins (€110k/unit, €200 ADR, 50% occupancy) delivers sufficient revenue density to generate €155,713 EBITDA, clearing the 8.0% WACC with a **9.21% project IRR and 1.41x DSCR**.
-- **Next Action**: Execute a low-cost **Phase 0 demand test** (€50k-€80k pop-up restaurant and cabin pre-booking campaign) before committing €1M+ to physical construction.
+- **Full Rehab + Cabins (R7) vs. Lean Modular Turnaround (T8)**: Repositioning the project toward 6 premium cabins while keeping heavy civil works (R7, €110k/cabin, €1.44M CapEx) clears the 8.0% WACC at **9.21% project IRR and 1.41x DSCR**. Replacing heavy civil construction with 6 lean modular cabins (€60k/unit, €210 ADR) plus a light refresh of the existing lodge (**T8**, plotted in Figure 1, `data/turnaround_analysis.json`) cuts all-in CapEx to **€872k** and cash equity to **€253k**, lifting minimum DSCR to **2.31x**, project IRR to **12.60%**, and equity IRR to **19.0%**.
+- **Next Action**: Execute a low-cost **Phase 0 demand test** (€50k-€80k pop-up restaurant and cabin pre-booking campaign) before committing capital to physical construction.
 
 ---
 
@@ -164,7 +166,16 @@ Captures asymmetric lower-tail dependence where occupancy, ADR, and restaurant s
 
 ---
 
-## 7. Model architecture and deliverables
+## 7. Assumptions and limitations
+
+- **Provincial benchmark vs. asset micro-location:** INE rural tourism occupancy (21.24%) is a Segovia provincial average; the asset's weekend capture premium (31.36% in the management case, 50%-58% in the cabin scenarios) is an explicit operating assumption, not observed booking history.
+- **Turnaround demand is unvalidated:** T8 and R7 demonstrate what unit economics are needed to clear bank covenants and WACC, not a guarantee that the local market will absorb €200-€210 ADR at 50%+ occupancy without a Phase 0 test.
+- **Static exit cap rate and tax regime:** terminal value assumes an 8.5% exit cap rate net of 3% selling costs, Spanish corporate tax rules, and a Month-18 AEAT VAT refund; delays in permitting, construction, or LEADER grant disbursement would widen peak cash needs.
+- **No binding lender term sheet or engineering quote:** CapEx line items and debt terms (4.0%-4.25% fixed, 20-year amortization, 1.25x DSCR) are market-calibrated underwriting assumptions rather than executed contractor bids or bank commitments.
+
+---
+
+## 8. Model architecture and deliverables
 
 ```text
 la-dehesa-financial-due-diligence/
@@ -193,7 +204,7 @@ The model includes an automated audit verification layer (`model_audit.py`):
 
 ---
 
-## 8. Quickstart and verification
+## 9. Quickstart and verification
 
 Ensure you have **Python 3.11+** installed:
 
